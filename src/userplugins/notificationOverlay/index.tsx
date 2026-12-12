@@ -6,11 +6,11 @@
 
 import { addServerListElement, removeServerListElement, ServerListRenderPosition } from "@api/ServerList";
 import { definePluginSettings } from "@api/Settings";
-import { TextButton } from "@components/Button";
+import { Button, TextButton } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { findLazy } from "@webpack";
-import { Button, ChannelStore, GuildStore, NavigationRouter, UserGuildSettingsStore, UserStore } from "@webpack/common";
+import { ChannelStore, GuildStore, NavigationRouter, UserGuildSettingsStore, UserStore } from "@webpack/common";
 
 const ChannelTypes = findLazy(m => m.ANNOUNCEMENT_THREAD === 10);
 
@@ -141,7 +141,7 @@ const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         description: "Clear all saved notification history",
         component: () => (
-            <Button color={Button.Colors.RED} onClick={() => Native.clearNotificationLog()}>
+            <Button variant="dangerPrimary" onClick={() => Native.clearNotificationLog()}>
                 🗑 Clear Notification Log
             </Button>
         ),
